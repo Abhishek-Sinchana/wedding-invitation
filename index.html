@@ -1,111 +1,858 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f3ed">
-  <meta name="description" content="Join us as we celebrate our wedding. We can't wait to celebrate with you.">
-  <title>Alex &amp; Jamie | Wedding Celebration</title>
-  <link rel="preconnect" href="https://images.unsplash.com">
-  <link rel="stylesheet" href="styles.css">
-  <script src="script.js" defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abhishek & Sinchana | Wedding Invitation</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        tealDeep: '#06323c',
+                        tealDarker: '#042229',
+                        tealLight: '#0b4a58',
+                        goldWarm: '#d4af37',
+                        goldLight: '#f3d98b',
+                        champagne: '#f5e6cc',
+                        creamSoft: '#faf6f0',
+                        blushFloral: '#f4c2c2'
+                    },
+                    fontFamily: {
+                        script: ['"Alex Brush"', 'cursive'],
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['"Montserrat"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom subtle animations and botanical textures */
+        body {
+            background-color: #06323c;
+            color: #f5e6cc;
+            overflow-x: hidden;
+        }
+        
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #f3d98b 0%, #d4af37 50%, #b59226 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .gold-border {
+            border-color: rgba(212, 175, 55, 0.35);
+        }
+
+        .glass-card {
+            background: rgba(4, 34, 41, 0.72);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(212, 175, 55, 0.28);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+        }
+
+        .torn-paper-bottom {
+            clip-path: polygon(
+                0% 0%, 100% 0%, 100% 94%, 
+                92% 96%, 84% 93%, 75% 97%, 66% 94%, 
+                58% 98%, 49% 94%, 41% 97%, 32% 93%, 
+                23% 97%, 14% 94%, 6% 97%, 0% 94%
+            );
+        }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-6px) rotate(1deg); }
+        }
+
+        .animate-float {
+            animation: floatSlow 6s ease-in-out infinite;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #042229;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #0b4a58;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #d4af37;
+        }
+    </style>
 </head>
-<body data-wedding-date="2027-07-18T16:00:00-04:00">
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="hero" id="home">
-    <nav class="site-nav" aria-label="Main navigation">
-      <a class="nav-mark" href="#home" aria-label="Alex and Jamie, home">A <span>&amp;</span> J</a>
-      <div class="nav-links">
-        <a href="#story">Our day</a>
-        <a href="#details">Details</a>
-        <a class="nav-rsvp" href="#rsvp">RSVP</a>
-      </div>
+<body class="font-sans antialiased selection:bg-goldWarm selection:text-tealDeep">
+
+    <!-- Floating Navigation Bar -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 px-4 py-3">
+        <div class="max-w-5xl mx-auto glass-card rounded-full px-5 py-2.5 flex items-center justify-between">
+            <a href="#home" class="font-script text-2xl sm:text-3xl gold-gradient-text tracking-wide">A & S</a>
+            
+            <div class="hidden md:flex items-center space-x-7 text-xs uppercase tracking-widest text-champagne/90 font-medium">
+                <a href="#events" class="hover:text-goldWarm transition">Events</a>
+                <a href="#gallery" class="hover:text-goldWarm transition">Moments</a>
+                <a href="#venue" class="hover:text-goldWarm transition">Venue</a>
+                <a href="#rsvp" class="hover:text-goldWarm transition">Blessings & RSVP</a>
+            </div>
+
+            <div class="flex items-center space-x-2">
+                <button onclick="shareInvitation()" class="px-3.5 py-1.5 rounded-full bg-goldWarm/20 hover:bg-goldWarm/30 border border-goldWarm/50 text-goldLight text-xs font-medium tracking-wider uppercase transition flex items-center gap-1.5" title="Copy Invitation Link">
+                    <i class="fa-solid fa-share-nodes"></i>
+                    <span class="hidden sm:inline">Share</span>
+                </button>
+                <a href="#rsvp" class="px-4 py-1.5 rounded-full bg-gradient-to-r from-goldWarm to-yellow-600 text-tealDarker text-xs font-semibold tracking-wider uppercase shadow-md hover:brightness-110 transition">
+                    RSVP
+                </a>
+            </div>
+        </div>
     </nav>
-    <div class="hero-content">
-      <p class="eyebrow">WITH FULL HEARTS AND GREAT JOY</p>
-      <h1>Alex <span>&amp;</span><br>Jamie</h1>
-      <p class="hero-note">are getting married</p>
-      <div class="hero-rule" aria-hidden="true"><span></span> ✳ <span></span></div>
-      <p class="hero-date">SUNDAY <span>·</span> JULY 18, 2027</p>
-      <a class="button button-light" href="#details">Join us</a>
+
+    <!-- Toast Notification Box -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-champagne text-tealDarker px-6 py-3 rounded-full shadow-2xl border border-goldWarm flex items-center gap-3 font-medium text-sm">
+            <i class="fa-solid fa-circle-check text-emerald-700 text-base"></i>
+            <span id="toast-message">Notification message</span>
+        </div>
     </div>
-    <a class="scroll-cue" href="#story" aria-label="Scroll to our day">↓</a>
-  </header>
 
-  <main id="main">
-    <section class="intro section-pad" id="story">
-      <p class="eyebrow">A LITTLE NOTE FROM US</p>
-      <h2>One little day.<br><em>A lifetime of love.</em></h2>
-      <p class="intro-copy">We found our favorite person in each other, and now we get to make it official. It would mean the world to have you there as we begin this next chapter together.</p>
-      <div class="flourish" aria-hidden="true">❧</div>
+    <!-- HERO SECTION -->
+    <header id="home" class="relative min-h-screen flex flex-col justify-between overflow-hidden bg-tealDarker">
+        <!-- Hero Image Container with Torn Edge inspired by the printed invitation card -->
+        <div class="relative w-full h-[62vh] sm:h-[68vh] lg:h-[72vh] overflow-hidden torn-paper-bottom">
+            <img 
+                id="hero-photo"
+                src="GEM_PHOTO_3E23CA34-E3AC-4C2F-ABAE-59998790680A_L0_001_CDC1F6E6-BFB7-47E2-9CF1-C930DCB4D143_dc6afb88-9cb3-4909-a2e3-7f0ed90741ca.jpeg" 
+                onerror="handleImageFallback(this, 'Abhishek & Sinchana')"
+                alt="Abhishek and Sinchana by the warm firelight at a heritage home" 
+                class="w-full h-full object-cover object-center scale-105 transition-transform duration-1000"
+            >
+            <!-- Subtle dark vignette gradient -->
+            <div class="absolute inset-0 bg-gradient-to-b from-tealDarker/60 via-transparent to-tealDeep/95"></div>
+        </div>
+
+        <!-- Decorative Botanical SVG Accents (Left & Right) -->
+        <div class="relative z-10 max-w-4xl mx-auto px-4 -mt-16 sm:-mt-20 pb-14 text-center flex-1 flex flex-col justify-center">
+            <!-- Top Floral Accent SVG -->
+            <div class="flex justify-center mb-2 animate-float">
+                <svg class="w-32 h-12 text-goldWarm/80" viewBox="0 0 200 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M100 50C100 30 80 15 55 20C72 28 85 38 100 50Z" fill="#d4af37" fill-opacity="0.4"/>
+                    <path d="M100 50C100 30 120 15 145 20C128 28 115 38 100 50Z" fill="#d4af37" fill-opacity="0.4"/>
+                    <circle cx="100" cy="22" r="5" fill="#f4c2c2"/>
+                    <circle cx="93" cy="26" r="4" fill="#f5e6cc"/>
+                    <circle cx="107" cy="26" r="4" fill="#f5e6cc"/>
+                    <path d="M20 35Q60 35 90 48" stroke="#d4af37" stroke-width="1" stroke-linecap="round"/>
+                    <path d="M180 35Q140 35 110 48" stroke="#d4af37" stroke-width="1" stroke-linecap="round"/>
+                </svg>
+            </div>
+
+            <p class="uppercase tracking-[0.25em] text-xs sm:text-sm text-goldLight font-medium mb-2">
+                Together with their families
+            </p>
+
+            <!-- Couple Names in Script -->
+            <h1 class="font-script text-6xl sm:text-7xl md:text-8xl gold-gradient-text leading-tight py-1 drop-shadow-md">
+                Abhishek &amp; Sinchana
+            </h1>
+
+            <p class="font-serif italic text-xl sm:text-2xl text-champagne/95 mt-1 mb-6">
+                Invite You To Our Wedding
+            </p>
+
+            <!-- Date Display matching the Card's DEC | 21 | 2026 layout -->
+            <div class="inline-flex items-center justify-center mx-auto my-2 px-6 py-3 rounded-2xl glass-card">
+                <span class="font-serif text-2xl sm:text-3xl font-semibold tracking-widest text-champagne px-3 sm:px-5">DEC</span>
+                <span class="h-10 w-[1.5px] bg-goldWarm/70"></span>
+                <span class="font-serif text-4xl sm:text-5xl font-bold text-goldLight px-4 sm:px-6">21</span>
+                <span class="h-10 w-[1.5px] bg-goldWarm/70"></span>
+                <span class="font-serif text-2xl sm:text-3xl font-semibold tracking-widest text-champagne px-3 sm:px-5">2026</span>
+            </div>
+
+            <!-- Invitation Quote -->
+            <blockquote class="max-w-xl mx-auto mt-6 px-4">
+                <p class="font-sans text-xs sm:text-sm uppercase tracking-[0.16em] leading-relaxed text-champagne/90 font-light">
+                    &ldquo;Your presence is our happiness, your blessings are our greatest gift. Join us to celebrate our wedding!&rdquo;
+                </p>
+            </blockquote>
+
+            <!-- Scroll Down Indicator -->
+            <div class="mt-8">
+                <a href="#countdown" class="inline-flex flex-col items-center text-goldWarm/80 hover:text-goldLight transition text-xs tracking-widest uppercase gap-2">
+                    <span>Explore Details</span>
+                    <i class="fa-solid fa-chevron-down animate-bounce"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- LIVE COUNTDOWN SECTION -->
+    <section id="countdown" class="py-16 px-4 bg-tealDeep relative border-t border-goldWarm/20">
+        <div class="max-w-4xl mx-auto text-center">
+            <span class="text-xs uppercase tracking-[0.25em] text-goldWarm font-semibold">Counting Down To Forever</span>
+            <h2 class="font-serif text-3xl sm:text-4xl text-champagne mt-2 mb-8">The Auspicious Muhurtham</h2>
+
+            <div class="grid grid-cols-4 gap-3 sm:gap-6 max-w-2xl mx-auto">
+                <div class="glass-card rounded-2xl p-4 sm:p-6 flex flex-col items-center justify-center">
+                    <span id="days" class="font-serif text-3xl sm:text-5xl font-bold text-goldLight">00</span>
+                    <span class="text-[10px] sm:text-xs uppercase tracking-widest text-champagne/75 mt-2">Days</span>
+                </div>
+                <div class="glass-card rounded-2xl p-4 sm:p-6 flex flex-col items-center justify-center">
+                    <span id="hours" class="font-serif text-3xl sm:text-5xl font-bold text-goldLight">00</span>
+                    <span class="text-[10px] sm:text-xs uppercase tracking-widest text-champagne/75 mt-2">Hours</span>
+                </div>
+                <div class="glass-card rounded-2xl p-4 sm:p-6 flex flex-col items-center justify-center">
+                    <span id="minutes" class="font-serif text-3xl sm:text-5xl font-bold text-goldLight">00</span>
+                    <span class="text-[10px] sm:text-xs uppercase tracking-widest text-champagne/75 mt-2">Minutes</span>
+                </div>
+                <div class="glass-card rounded-2xl p-4 sm:p-6 flex flex-col items-center justify-center">
+                    <span id="seconds" class="font-serif text-3xl sm:text-5xl font-bold text-goldLight">00</span>
+                    <span class="text-[10px] sm:text-xs uppercase tracking-widest text-champagne/75 mt-2">Seconds</span>
+                </div>
+            </div>
+        </div>
     </section>
 
-    <section class="countdown-band" aria-label="Countdown to the wedding">
-      <p class="eyebrow">THE COUNTDOWN IS ON</p>
-      <div class="countdown" aria-live="off">
-        <div><span class="count-value" id="days">—</span><span class="count-label">days</span></div>
-        <span class="count-separator" aria-hidden="true">:</span>
-        <div><span class="count-value" id="hours">—</span><span class="count-label">hours</span></div>
-        <span class="count-separator" aria-hidden="true">:</span>
-        <div><span class="count-value" id="minutes">—</span><span class="count-label">minutes</span></div>
-        <span class="count-separator" aria-hidden="true">:</span>
-        <div><span class="count-value" id="seconds">—</span><span class="count-label">seconds</span></div>
-      </div>
-      <p class="countdown-caption">until we say “I do”</p>
+    <!-- WEDDING EVENTS SCHEDULE -->
+    <section id="events" class="py-20 px-4 bg-tealDarker relative overflow-hidden">
+        <!-- Subtle background decorative circle -->
+        <div class="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-goldWarm/5 blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-tealLight/20 blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-5xl mx-auto relative z-10">
+            <div class="text-center mb-14">
+                <span class="text-xs uppercase tracking-[0.25em] text-goldWarm font-semibold">Celebration Itinerary</span>
+                <h2 class="font-serif text-4xl sm:text-5xl text-champagne mt-2">Wedding Events</h2>
+                <div class="w-20 h-[1px] bg-goldWarm/60 mx-auto mt-4"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Event 1: Reception -->
+                <div class="glass-card rounded-3xl p-8 sm:p-10 text-center flex flex-col justify-between hover:border-goldWarm/60 transition duration-300 group">
+                    <div>
+                        <div class="w-16 h-16 rounded-full bg-tealLight/50 border border-goldWarm/40 flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition">
+                            <i class="fa-solid fa-champagne-glasses text-2xl text-goldLight"></i>
+                        </div>
+                        <span class="text-xs uppercase tracking-[0.2em] text-goldWarm font-medium">Evening Celebration</span>
+                        <h3 class="font-serif text-3xl sm:text-4xl text-champagne mt-1 mb-4">Wedding Reception</h3>
+                        
+                        <div class="space-y-3 text-sm sm:text-base text-champagne/90 my-6 border-y border-goldWarm/20 py-5">
+                            <p class="flex items-center justify-center gap-2.5">
+                                <i class="fa-regular fa-calendar text-goldWarm"></i>
+                                <span>Sunday, December 20, 2026</span>
+                            </p>
+                            <p class="flex items-center justify-center gap-2.5">
+                                <i class="fa-regular fa-clock text-goldWarm"></i>
+                                <span>6:00 PM Onwards</span>
+                            </p>
+                            <p class="flex items-center justify-center gap-2.5">
+                                <i class="fa-solid fa-location-dot text-goldWarm"></i>
+                                <span>Sri Gurusiddarameshwara Bhavan, Hosadurga</span>
+                            </p>
+                        </div>
+                        <p class="text-xs sm:text-sm text-champagne/75 leading-relaxed mb-6">
+                            Join us for an evening filled with music, laughter, dinner, and warm conversations as we kick off the wedding festivities.
+                        </p>
+                    </div>
+
+                    <button onclick="downloadCalendarEvent('reception')" class="w-full py-3.5 px-6 rounded-xl bg-tealLight/60 hover:bg-goldWarm hover:text-tealDarker border border-goldWarm/50 text-goldLight font-medium text-xs uppercase tracking-widest transition flex items-center justify-center gap-2">
+                        <i class="fa-regular fa-calendar-plus text-base"></i>
+                        <span>Save Reception to Calendar</span>
+                    </button>
+                </div>
+
+                <!-- Event 2: Wedding Muhurtham -->
+                <div class="glass-card rounded-3xl p-8 sm:p-10 text-center flex flex-col justify-between border-goldWarm/50 hover:border-goldWarm transition duration-300 group relative">
+                    <div class="absolute top-4 right-4 bg-goldWarm/20 border border-goldWarm/40 text-goldLight text-[10px] uppercase tracking-widest px-3 py-1 rounded-full">
+                        Main Ceremony
+                    </div>
+                    <div>
+                        <div class="w-16 h-16 rounded-full bg-goldWarm/20 border border-goldWarm/50 flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition">
+                            <i class="fa-solid fa-ring text-2xl text-goldLight"></i>
+                        </div>
+                        <span class="text-xs uppercase tracking-[0.2em] text-goldWarm font-medium">Sacred Union</span>
+                        <h3 class="font-serif text-3xl sm:text-4xl text-champagne mt-1 mb-4">Wedding Muhurtham</h3>
+                        
+                        <div class="space-y-3 text-sm sm:text-base text-champagne/90 my-6 border-y border-goldWarm/20 py-5">
+                            <p class="flex items-center justify-center gap-2.5">
+                                <i class="fa-regular fa-calendar text-goldWarm"></i>
+                                <span>Monday, December 21, 2026</span>
+                            </p>
+                            <p class="flex items-center justify-center gap-2.5 font-semibold text-goldLight">
+                                <i class="fa-regular fa-clock text-goldWarm"></i>
+                                <span>7:15 AM to 8:30 AM</span>
+                            </p>
+                            <p class="flex items-center justify-center gap-2.5">
+                                <i class="fa-solid fa-location-dot text-goldWarm"></i>
+                                <span>Sri Gurusiddarameshwara Bhavan, Hosadurga</span>
+                            </p>
+                        </div>
+                        <p class="text-xs sm:text-sm text-champagne/75 leading-relaxed mb-6">
+                            With the blessings of elders and the Almighty, we tie the sacred knot during the auspicious morning Muhurtham, followed by traditional wedding feast.
+                        </p>
+                    </div>
+
+                    <button onclick="downloadCalendarEvent('wedding')" class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-goldWarm to-yellow-600 text-tealDarker font-semibold text-xs uppercase tracking-widest shadow-lg hover:brightness-110 transition flex items-center justify-center gap-2">
+                        <i class="fa-regular fa-calendar-plus text-base"></i>
+                        <span>Save Muhurtham to Calendar</span>
+                    </button>
+                </div>
+            </div>
+        </div>
     </section>
 
-    <section class="details section-pad" id="details">
-      <div class="section-heading">
-        <p class="eyebrow">SAVE THE DATE</p>
-        <h2>Come celebrate<br><em>with us.</em></h2>
-      </div>
-      <div class="detail-grid">
-        <article class="detail-card">
-          <span class="detail-icon" aria-hidden="true">✳</span>
-          <p class="eyebrow">THE CEREMONY</p>
-          <h3>Sunday, July 18</h3>
-          <p>Four o’clock in the afternoon</p>
-          <p class="detail-place">The Garden House<br>123 Orchard Lane<br>Your City, Your State</p>
-        </article>
-        <article class="detail-card">
-          <span class="detail-icon" aria-hidden="true">✧</span>
-          <p class="eyebrow">THE CELEBRATION</p>
-          <h3>Dinner &amp; dancing</h3>
-          <p>Immediately following the ceremony</p>
-          <p class="detail-place">Cocktails, dinner, and dancing<br>at The Garden House</p>
-        </article>
-        <article class="detail-card">
-          <span class="detail-icon" aria-hidden="true">♡</span>
-          <p class="eyebrow">THE DRESS CODE</p>
-          <h3>Garden party</h3>
-          <p>Dressy and comfortable</p>
-          <p class="detail-place">The celebration is outdoors.<br>Block heels are your friend!</p>
-        </article>
-      </div>
-      <button class="text-button" id="calendar-button" type="button">＋ Add to calendar</button>
+    <!-- PHOTO GALLERY: OUR MOMENTS -->
+    <section id="gallery" class="py-20 px-4 bg-tealDeep border-t border-goldWarm/20">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-14">
+                <span class="text-xs uppercase tracking-[0.25em] text-goldWarm font-semibold">Captured Love</span>
+                <h2 class="font-serif text-4xl sm:text-5xl text-champagne mt-2">Our Moments</h2>
+                <p class="text-xs sm:text-sm text-champagne/75 mt-3 max-w-md mx-auto">
+                    Tap any photograph to view in full screen.
+                </p>
+            </div>
+
+            <!-- 4 Pre-Wedding Photos Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Photo 1: Beach White Dress Dance -->
+                <div onclick="openLightbox(0)" class="group relative rounded-2xl overflow-hidden glass-card cursor-pointer aspect-[3/4] shadow-xl">
+                    <img 
+                        src="GEM_PHOTO_FF54D225-5B10-452D-A088-D5B39B65AF4B_L0_001_5B0EE4B5-EC9B-4235-8E30-CCE656F0B732_a4449680-acf9-436d-9916-5cccd1dcc43e.jpeg" 
+                        onerror="handleImageFallback(this, 'Dancing by the Shore')"
+                        alt="Abhishek and Sinchana in white outfits dancing barefoot on the beach" 
+                        class="w-full h-full object-cover object-center group-hover:scale-110 transition duration-700"
+                    >
+                    <div class="absolute inset-0 bg-gradient-to-t from-tealDarker/90 via-transparent to-transparent opacity-80 group-hover:opacity-95 transition"></div>
+                    <div class="absolute bottom-4 left-4 right-4">
+                        <p class="font-serif italic text-lg text-goldLight">Dancing by the Shore</p>
+                        <p class="text-[11px] uppercase tracking-wider text-champagne/80">Together in every step</p>
+                    </div>
+                </div>
+
+                <!-- Photo 2: Night Bonfire Heritage Home -->
+                <div onclick="openLightbox(1)" class="group relative rounded-2xl overflow-hidden glass-card cursor-pointer aspect-[3/4] shadow-xl">
+                    <img 
+                        src="GEM_PHOTO_3E23CA34-E3AC-4C2F-ABAE-59998790680A_L0_001_CDC1F6E6-BFB7-47E2-9CF1-C930DCB4D143_dc6afb88-9cb3-4909-a2e3-7f0ed90741ca.jpeg" 
+                        onerror="handleImageFallback(this, 'Warmth of Love')"
+                        alt="Abhishek and Sinchana sitting by a warm bonfire at a heritage home at night" 
+                        class="w-full h-full object-cover object-center group-hover:scale-110 transition duration-700"
+                    >
+                    <div class="absolute inset-0 bg-gradient-to-t from-tealDarker/90 via-transparent to-transparent opacity-80 group-hover:opacity-95 transition"></div>
+                    <div class="absolute bottom-4 left-4 right-4">
+                        <p class="font-serif italic text-lg text-goldLight">Warmth of Love</p>
+                        <p class="text-[11px] uppercase tracking-wider text-champagne/80">Starlit smiles</p>
+                    </div>
+                </div>
+
+                <!-- Photo 3: Wooden Boat with Pink Water Lilies -->
+                <div onclick="openLightbox(2)" class="group relative rounded-2xl overflow-hidden glass-card cursor-pointer aspect-[3/4] shadow-xl">
+                    <img 
+                        src="GEM_PHOTO_682C6274-4647-4CD6-B16D-ED41BBEE0714_L0_001_99C4615F-5941-41ED-94AC-E383B5AC406A_5fcd5982-bc30-48ee-abde-3ad117fbbccf.jpeg" 
+                        onerror="handleImageFallback(this, 'Blooming Serenity')"
+                        alt="Abhishek and Sinchana in traditional attire on a wooden boat filled with pink water lilies" 
+                        class="w-full h-full object-cover object-center group-hover:scale-110 transition duration-700"
+                    >
+                    <div class="absolute inset-0 bg-gradient-to-t from-tealDarker/90 via-transparent to-transparent opacity-80 group-hover:opacity-95 transition"></div>
+                    <div class="absolute bottom-4 left-4 right-4">
+                        <p class="font-serif italic text-lg text-goldLight">Blooming Serenity</p>
+                        <p class="text-[11px] uppercase tracking-wider text-champagne/80">Grace &amp; Tradition</p>
+                    </div>
+                </div>
+
+                <!-- Photo 4: Beach Standing Beside White SUV -->
+                <div onclick="openLightbox(3)" class="group relative rounded-2xl overflow-hidden glass-card cursor-pointer aspect-[3/4] shadow-xl">
+                    <img 
+                        src="GEM_PHOTO_233D7370-8A6C-4CF9-9C87-2D2CDEE02CA5_L0_001_89047D7B-5671-45AB-8506-D4048954FA08_07753373-a611-4fa6-a65f-c6eba66bd49c.jpeg" 
+                        onerror="handleImageFallback(this, 'Journey Ahead')"
+                        alt="Abhishek and Sinchana standing together on the beach beside a white SUV" 
+                        class="w-full h-full object-cover object-center group-hover:scale-110 transition duration-700"
+                    >
+                    <div class="absolute inset-0 bg-gradient-to-t from-tealDarker/90 via-transparent to-transparent opacity-80 group-hover:opacity-95 transition"></div>
+                    <div class="absolute bottom-4 left-4 right-4">
+                        <p class="font-serif italic text-lg text-goldLight">Journey Ahead</p>
+                        <p class="text-[11px] uppercase tracking-wider text-champagne/80">Forever begins now</p>
+                    </div>
+                </div>
+            </div>
+        </div>
     </section>
 
-    <section class="quote-band">
-      <span class="quote-mark" aria-hidden="true">“</span>
-      <blockquote>“The best thing to hold onto in life is each other.”</blockquote>
-      <p>— Audrey Hepburn</p>
+    <!-- VENUE & DIRECTIONS SECTION -->
+    <section id="venue" class="py-20 px-4 bg-tealDarker border-t border-goldWarm/20">
+        <div class="max-w-4xl mx-auto">
+            <div class="glass-card rounded-3xl p-8 sm:p-12 text-center relative overflow-hidden">
+                <!-- Decorative Corner Florals -->
+                <svg class="w-24 h-24 absolute top-0 left-0 text-goldWarm/25 pointer-events-none" viewBox="0 0 100 100" fill="currentColor">
+                    <path d="M0 0 C40 0, 60 20, 60 60 C20 60, 0 40, 0 0 Z"/>
+                </svg>
+                <svg class="w-24 h-24 absolute bottom-0 right-0 text-goldWarm/25 pointer-events-none rotate-180" viewBox="0 0 100 100" fill="currentColor">
+                    <path d="M0 0 C40 0, 60 20, 60 60 C20 60, 0 40, 0 0 Z"/>
+                </svg>
+
+                <span class="text-xs uppercase tracking-[0.25em] text-goldWarm font-semibold">Where To Join Us</span>
+                <h2 class="font-serif text-3xl sm:text-5xl text-champagne mt-2 mb-4">Wedding Venue</h2>
+                
+                <div class="max-w-lg mx-auto my-6">
+                    <h3 class="font-serif text-2xl sm:text-3xl text-goldLight font-semibold tracking-wide">
+                        Sri Gurusiddarameshwara Bhavan
+                    </h3>
+                    <p class="text-sm sm:text-base uppercase tracking-[0.2em] text-champagne/90 mt-1">
+                        Hosadurga, Karnataka
+                    </p>
+                </div>
+
+                <!-- Interactive Map Embed & Direct Google Maps Button -->
+                <div class="w-full h-64 sm:h-72 rounded-2xl overflow-hidden border border-goldWarm/30 my-6 shadow-inner bg-tealDeep relative">
+                    <iframe 
+                        title="Sri Gurusiddarameshwara Bhavan, Hosadurga Map"
+                        class="w-full h-full border-0 opacity-90 hover:opacity-100 transition"
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"
+                        src="https://maps.google.com/maps?q=Sri%20Gurusiddarameshwara%20Bhavan,%20Hosadurga&t=&z=15&ie=UTF8&iwloc=&output=embed">
+                    </iframe>
+                </div>
+
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mt-6">
+                    <a 
+                        href="https://www.google.com/maps/search/?api=1&query=Sri+Gurusiddarameshwara+Bhavan+Hosadurga" 
+                        target="_blank" 
+                        rel="noopener noreferrer"
+                        class="w-full sm:w-auto px-8 py-4 rounded-full bg-gradient-to-r from-goldWarm to-yellow-600 text-tealDarker font-semibold text-xs uppercase tracking-widest shadow-lg hover:brightness-110 transition flex items-center justify-center gap-2.5"
+                    >
+                        <i class="fa-solid fa-diamond-turn-right text-base"></i>
+                        <span>Open in Google Maps</span>
+                    </a>
+                    <button 
+                        onclick="copyVenueAddress()" 
+                        class="w-full sm:w-auto px-6 py-4 rounded-full bg-tealLight/50 hover:bg-tealLight border border-goldWarm/40 text-champagne font-medium text-xs uppercase tracking-widest transition flex items-center justify-center gap-2"
+                    >
+                        <i class="fa-regular fa-copy"></i>
+                        <span>Copy Address</span>
+                    </button>
+                </div>
+            </div>
+        </div>
     </section>
 
-    <section class="rsvp section-pad" id="rsvp">
-      <p class="eyebrow">WE HOPE YOU CAN MAKE IT</p>
-      <h2>Save your seat<br><em>at our table.</em></h2>
-      <p class="rsvp-copy">Kindly reply by June 18, 2027. We can't wait to celebrate with you!</p>
-      <a class="button button-dark" href="mailto:rsvp@example.com?subject=Wedding%20RSVP%20%E2%80%94%20Alex%20%26%20Jamie">RSVP by email</a>
-      <p class="rsvp-note">Please replace this email address with your own before sharing.</p>
-      <button class="share-button" id="share-button" type="button">Copy invitation link</button>
-      <span class="share-status" id="share-status" role="status" aria-live="polite"></span>
-    </section>
-  </main>
+    <!-- RSVP & BLESSINGS WALL SECTION -->
+    <section id="rsvp" class="py-20 px-4 bg-tealDeep border-t border-goldWarm/20">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-12">
+                <span class="text-xs uppercase tracking-[0.25em] text-goldWarm font-semibold">Be Part Of Our Joy</span>
+                <h2 class="font-serif text-4xl sm:text-5xl text-champagne mt-2">RSVP &amp; Blessings</h2>
+                <p class="text-xs sm:text-sm text-champagne/80 mt-3 max-w-lg mx-auto">
+                    Kindly confirm your presence and leave a heartfelt blessing for Abhishek &amp; Sinchana as they embark on this new chapter.
+                </p>
+            </div>
 
-  <footer class="footer">
-    <a class="footer-mark" href="#home">A <span>&amp;</span> J</a>
-    <p>Made with love. We can't wait to see you.</p>
-    <a href="#home" class="back-top">Back to top ↑</a>
-  </footer>
+            <div class="grid lg:grid-cols-5 gap-8 items-start">
+                <!-- RSVP Form (3 columns on large screens) -->
+                <form id="rsvpForm" onsubmit="handleRsvpSubmit(event)" class="lg:col-span-3 glass-card rounded-3xl p-6 sm:p-8 space-y-5">
+                    <div>
+                        <label for="guestName" class="block text-xs uppercase tracking-wider text-goldLight mb-2">Your Full Name *</label>
+                        <input 
+                            type="text" 
+                            id="guestName" 
+                            required 
+                            placeholder="Enter your name"
+                            class="w-full px-4 py-3 rounded-xl bg-tealDarker/80 border border-goldWarm/30 text-champagne placeholder-champagne/40 focus:outline-none focus:border-goldWarm transition text-sm"
+                        >
+                    </div>
+
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="attendance" class="block text-xs uppercase tracking-wider text-goldLight mb-2">Will You Attend? *</label>
+                            <select 
+                                id="attendance" 
+                                class="w-full px-4 py-3 rounded-xl bg-tealDarker/80 border border-goldWarm/30 text-champagne focus:outline-none focus:border-goldWarm transition text-sm"
+                            >
+                                <option value="Joyfully Attending Both">Joyfully Attending Both Events</option>
+                                <option value="Attending Wedding (Dec 21)">Wedding Muhurtham (Dec 21)</option>
+                                <option value="Attending Reception (Dec 20)">Reception Evening (Dec 20)</option>
+                                <option value="Sending Warm Blessings">Sending Blessings From Afar</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="guestsCount" class="block text-xs uppercase tracking-wider text-goldLight mb-2">Number of Guests</label>
+                            <select 
+                                id="guestsCount" 
+                                class="w-full px-4 py-3 rounded-xl bg-tealDarker/80 border border-goldWarm/30 text-champagne focus:outline-none focus:border-goldWarm transition text-sm"
+                            >
+                                <option value="1 Guest">1 Guest</option>
+                                <option value="2 Guests" selected>2 Guests</option>
+                                <option value="3 Guests">3 Guests</option>
+                                <option value="4+ Family">4+ Family Members</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="guestWish" class="block text-xs uppercase tracking-wider text-goldLight mb-2">Blessings &amp; Wishes for the Couple *</label>
+                        <textarea 
+                            id="guestWish" 
+                            rows="3" 
+                            required
+                            placeholder="Write a warm note for Abhishek & Sinchana..."
+                            class="w-full px-4 py-3 rounded-xl bg-tealDarker/80 border border-goldWarm/30 text-champagne placeholder-champagne/40 focus:outline-none focus:border-goldWarm transition text-sm resize-none"
+                        ></textarea>
+                    </div>
+
+                    <button 
+                        type="submit" 
+                        class="w-full py-4 rounded-xl bg-gradient-to-r from-goldWarm to-yellow-600 text-tealDarker font-semibold text-xs uppercase tracking-widest shadow-lg hover:brightness-110 transition flex items-center justify-center gap-2"
+                    >
+                        <i class="fa-solid fa-heart"></i>
+                        <span>Send RSVP &amp; Blessings</span>
+                    </button>
+                </form>
+
+                <!-- Live Blessings Wall (2 columns on large screens) -->
+                <div class="lg:col-span-2 glass-card rounded-3xl p-6 sm:p-8 flex flex-col max-h-[470px]">
+                    <div class="flex items-center justify-between border-b border-goldWarm/20 pb-4 mb-4">
+                        <h3 class="font-serif text-2xl text-goldLight">Warm Wishes</h3>
+                        <span id="wishCount" class="text-xs bg-goldWarm/20 text-goldLight px-2.5 py-1 rounded-full">3 Notes</span>
+                    </div>
+
+                    <div id="blessingsList" class="space-y-4 overflow-y-auto pr-1 flex-1">
+                        <!-- Initial Sample Wishes -->
+                        <div class="p-4 rounded-2xl bg-tealDarker/60 border border-goldWarm/15">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="font-semibold text-sm text-goldLight">Rakesh &amp; Family</span>
+                                <span class="text-[10px] uppercase tracking-wider text-emerald-300 bg-emerald-950/80 px-2 py-0.5 rounded-full">Attending</span>
+                            </div>
+                            <p class="text-xs text-champagne/85 italic leading-relaxed">
+                                &ldquo;Wishing Abhishek and Sinchana a lifetime filled with love, laughter, and endless happiness! Can't wait to celebrate in Hosadurga.&rdquo;
+                            </p>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-tealDarker/60 border border-goldWarm/15">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="font-semibold text-sm text-goldLight">Priya &amp; Karthik</span>
+                                <span class="text-[10px] uppercase tracking-wider text-emerald-300 bg-emerald-950/80 px-2 py-0.5 rounded-full">Attending</span>
+                            </div>
+                            <p class="text-xs text-champagne/85 italic leading-relaxed">
+                                &ldquo;You two look magical together! Heartiest congratulations on your wedding.&rdquo;
+                            </p>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-tealDarker/60 border border-goldWarm/15">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="font-semibold text-sm text-goldLight">Ananya S.</span>
+                                <span class="text-[10px] uppercase tracking-wider text-emerald-300 bg-emerald-950/80 px-2 py-0.5 rounded-full">Attending</span>
+                            </div>
+                            <p class="text-xs text-champagne/85 italic leading-relaxed">
+                                &ldquo;May your journey together be as bright and beautiful as your smiles. See you on Dec 20th!&rdquo;
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-12 px-4 bg-tealDarker border-t border-goldWarm/20 text-center">
+        <div class="max-w-2xl mx-auto">
+            <p class="font-script text-5xl gold-gradient-text mb-2">Abhishek &amp; Sinchana</p>
+            <p class="text-xs uppercase tracking-[0.25em] text-champagne/75 mb-6">
+                December 20 &amp; 21, 2026 &bull; Hosadurga
+            </p>
+            <button onclick="shareInvitation()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-goldWarm/40 text-goldLight hover:bg-goldWarm/10 text-xs uppercase tracking-widest transition">
+                <i class="fa-solid fa-link"></i>
+                <span>Copy Invitation Link to Share</span>
+            </button>
+            <p class="text-[11px] text-champagne/40 mt-8">
+                Crafted with love for our cherished family &amp; friends
+            </p>
+        </div>
+    </footer>
+
+    <!-- LIGHTBOX MODAL FOR GALLERY -->
+    <div id="lightbox" class="fixed inset-0 z-50 bg-black/95 hidden items-center justify-center p-4 backdrop-blur-md">
+        <button onclick="closeLightbox()" class="absolute top-5 right-5 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center text-xl transition z-10" aria-label="Close gallery">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <button onclick="navigateLightbox(-1)" class="absolute left-3 sm:left-8 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center text-lg transition z-10" aria-label="Previous photo">
+            <i class="fa-solid fa-chevron-left"></i>
+        </button>
+
+        <div class="max-w-4xl max-h-[85vh] flex flex-col items-center">
+            <img id="lightbox-img" src="" onerror="handleImageFallback(this, 'Abhishek & Sinchana')" alt="Full screen pre-wedding photograph" class="max-h-[75vh] w-auto rounded-xl shadow-2xl border border-goldWarm/30 object-contain">
+            <p id="lightbox-caption" class="font-serif italic text-xl text-goldLight mt-4 text-center"></p>
+        </div>
+
+        <button onclick="navigateLightbox(1)" class="absolute right-3 sm:right-8 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center text-lg transition z-10" aria-label="Next photo">
+            <i class="fa-solid fa-chevron-right"></i>
+        </button>
+    </div>
+
+    <script>
+        // Couple Pre-Wedding Photos Data (All 4 couple photos in order)
+        const galleryPhotos = [
+            {
+                src: "GEM_PHOTO_FF54D225-5B10-452D-A088-D5B39B65AF4B_L0_001_5B0EE4B5-EC9B-4235-8E30-CCE656F0B732_a4449680-acf9-436d-9916-5cccd1dcc43e.jpeg",
+                caption: "Dancing by the Shore — Together in every step"
+            },
+            {
+                src: "GEM_PHOTO_3E23CA34-E3AC-4C2F-ABAE-59998790680A_L0_001_CDC1F6E6-BFB7-47E2-9CF1-C930DCB4D143_dc6afb88-9cb3-4909-a2e3-7f0ed90741ca.jpeg",
+                caption: "Warmth of Love — Starlit smiles"
+            },
+            {
+                src: "GEM_PHOTO_682C6274-4647-4CD6-B16D-ED41BBEE0714_L0_001_99C4615F-5941-41ED-94AC-E383B5AC406A_5fcd5982-bc30-48ee-abde-3ad117fbbccf.jpeg",
+                caption: "Blooming Serenity — Grace & Tradition"
+            },
+            {
+                src: "GEM_PHOTO_233D7370-8A6C-4CF9-9C87-2D2CDEE02CA5_L0_001_89047D7B-5671-45AB-8506-D4048954FA08_07753373-a611-4fa6-a65f-c6eba66bd49c.jpeg",
+                caption: "Journey Ahead — Forever begins now"
+            }
+        ];
+
+        let currentLightboxIndex = 0;
+
+        // Graceful fallback handler if local image file isn't hosted alongside the HTML yet
+        function handleImageFallback(imgEl, label) {
+            imgEl.onerror = null;
+            imgEl.src = `https://placehold.co/800x1066/06323c/f5e6cc?text=${encodeURIComponent(label)}`;
+        }
+
+        // Toast Notification Helper
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.textContent = message;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+                toast.classList.remove('translate-y-0', 'opacity-100');
+            }, 3500);
+        }
+
+        // Countdown Timer to December 21, 2026 07:15:00 IST (+05:30)
+        function updateCountdown() {
+            const weddingDate = new Date("2026-12-21T07:15:00+05:30").getTime();
+            const now = new Date().getTime();
+            const distance = weddingDate - now;
+
+            if (distance < 0) {
+                document.getElementById("days").textContent = "00";
+                document.getElementById("hours").textContent = "00";
+                document.getElementById("minutes").textContent = "00";
+                document.getElementById("seconds").textContent = "00";
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("days").textContent = String(days).padStart(2, '0');
+            document.getElementById("hours").textContent = String(hours).padStart(2, '0');
+            document.getElementById("minutes").textContent = String(minutes).padStart(2, '0');
+            document.getElementById("seconds").textContent = String(seconds).padStart(2, '0');
+        }
+
+        // Lightbox Controls
+        function openLightbox(index) {
+            currentLightboxIndex = index;
+            updateLightboxContent();
+            const lightbox = document.getElementById('lightbox');
+            lightbox.classList.remove('hidden');
+            lightbox.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            const lightbox = document.getElementById('lightbox');
+            lightbox.classList.add('hidden');
+            lightbox.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        function navigateLightbox(direction) {
+            currentLightboxIndex = (currentLightboxIndex + direction + galleryPhotos.length) % galleryPhotos.length;
+            updateLightboxContent();
+        }
+
+        function updateLightboxContent() {
+            const photo = galleryPhotos[currentLightboxIndex];
+            document.getElementById('lightbox-img').src = photo.src;
+            document.getElementById('lightbox-caption').textContent = photo.caption;
+        }
+
+        // Keyboard navigation for Lightbox
+        document.addEventListener('keydown', (e) => {
+            const lightbox = document.getElementById('lightbox');
+            if (!lightbox.classList.contains('hidden')) {
+                if (e.key === 'Escape') closeLightbox();
+                if (e.key === 'ArrowRight') navigateLightbox(1);
+                if (e.key === 'ArrowLeft') navigateLightbox(-1);
+            }
+        });
+
+        // Generate & Download .ics Calendar Event
+        function downloadCalendarEvent(type) {
+            let title, start, end, description, filename;
+            const location = "Sri Gurusiddarameshwara Bhavan, Hosadurga, Karnataka";
+
+            if (type === 'reception') {
+                title = "Abhishek & Sinchana - Wedding Reception";
+                start = "20261220T180000";
+                end = "20261220T220000";
+                description = "Join us for the evening Wedding Reception of Abhishek & Sinchana!";
+                filename = "Abhishek-Sinchana-Reception.ics";
+            } else {
+                title = "Abhishek & Sinchana - Wedding Muhurtham";
+                start = "20261221T071500";
+                end = "20261221T083000";
+                description = "Your presence is our happiness, your blessings are our greatest gift. Join us to celebrate our wedding Muhurtham!";
+                filename = "Abhishek-Sinchana-Wedding.ics";
+            }
+
+            const icsContent = [
+                "BEGIN:VCALENDAR",
+                "VERSION:2.0",
+                "PRODID:-//Abhishek & Sinchana Wedding//EN",
+                "BEGIN:VEVENT",
+                `DTSTART;TZID=Asia/Kolkata:${start}`,
+                `DTEND;TZID=Asia/Kolkata:${end}`,
+                `SUMMARY:${title}`,
+                `DESCRIPTION:${description}`,
+                `LOCATION:${location}`,
+                "END:VEVENT",
+                "END:VCALENDAR"
+            ].join("\r\n");
+
+            const blob = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
+            const link = document.createElement("a");
+            link.href = URL.createObjectURL(blob);
+            link.download = filename;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+
+            showToast("Calendar invite downloaded!");
+        }
+
+        // Clipboard Fallback Helper (iFrame safe)
+        function copyTextToClipboard(text, successMsg) {
+            const textArea = document.createElement("textarea");
+            textArea.value = text;
+            textArea.style.position = "fixed";
+            textArea.style.left = "-9999px";
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+            try {
+                document.execCommand('copy');
+                showToast(successMsg);
+            } catch (err) {
+                showToast("Unable to copy automatically.");
+            }
+            document.body.removeChild(textArea);
+        }
+
+        function copyVenueAddress() {
+            copyTextToClipboard(
+                "Sri Gurusiddarameshwara Bhavan, Hosadurga, Karnataka",
+                "Venue address copied to clipboard!"
+            );
+        }
+
+        function shareInvitation() {
+            const currentUrl = window.location.href;
+            const isPreview = currentUrl.startsWith('about:') || currentUrl.startsWith('blob:') || currentUrl.includes('localhost');
+            const inviteText = isPreview
+                ? "You're invited to the wedding of Abhishek & Sinchana on Dec 20 (Reception, 6:00 PM) & Dec 21, 2026 (Muhurtham, 7:15 AM - 8:30 AM) at Sri Gurusiddarameshwara Bhavan, Hosadurga!"
+                : `You're invited to the wedding of Abhishek & Sinchana on Dec 20 & 21, 2026 at Sri Gurusiddarameshwara Bhavan, Hosadurga! ${currentUrl}`;
+
+            if (navigator.share && !isPreview) {
+                navigator.share({
+                    title: 'Abhishek & Sinchana Wedding Invitation',
+                    text: inviteText,
+                    url: currentUrl
+                }).catch(() => {
+                    copyTextToClipboard(inviteText, "Invitation message & link copied!");
+                });
+            } else {
+                copyTextToClipboard(inviteText, isPreview ? "Invitation message copied! Host the file to generate a public URL." : "Invitation link copied to share!");
+            }
+        }
+
+        // Handle RSVP Form Submission & Append to Blessings Wall
+        function handleRsvpSubmit(event) {
+            event.preventDefault();
+            const nameInput = document.getElementById('guestName');
+            const attendanceInput = document.getElementById('attendance');
+            const guestsCountInput = document.getElementById('guestsCount');
+            const wishInput = document.getElementById('guestWish');
+
+            const name = nameInput.value.trim();
+            const attendance = attendanceInput.value;
+            const guestsCount = guestsCountInput.value;
+            const wish = wishInput.value.trim();
+
+            if (!name || !wish) return;
+
+            const blessingsList = document.getElementById('blessingsList');
+            const isAttending = !attendance.includes("Afar");
+            const badgeClass = isAttending 
+                ? "text-emerald-300 bg-emerald-950/80" 
+                : "text-amber-200 bg-amber-950/80";
+            const badgeLabel = isAttending ? `Attending (${guestsCount})` : "Warm Wishes";
+
+            const card = document.createElement('div');
+            card.className = "p-4 rounded-2xl bg-tealDarker/80 border border-goldWarm/40 transition-all duration-500";
+            card.innerHTML = `
+                <div class="flex items-center justify-between gap-2 mb-1">
+                    <span class="font-semibold text-sm text-goldLight">${escapeHTML(name)}</span>
+                    <span class="text-[10px] uppercase tracking-wider ${badgeClass} px-2 py-0.5 rounded-full whitespace-nowrap">${escapeHTML(badgeLabel)}</span>
+                </div>
+                <p class="text-xs text-champagne/90 italic leading-relaxed">
+                    &ldquo;${escapeHTML(wish)}&rdquo;
+                </p>
+            `;
+
+            blessingsList.prepend(card);
+
+            // Update count
+            const totalWishes = blessingsList.children.length;
+            document.getElementById('wishCount').textContent = `${totalWishes} Notes`;
+
+            // Reset form
+            nameInput.value = '';
+            wishInput.value = '';
+            showToast(`Thank you, ${name}! Your RSVP & blessings are recorded.`);
+        }
+
+        function escapeHTML(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        // Initialize on window load
+        window.onload = function() {
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+        };
+    </script>
 </body>
 </html>
